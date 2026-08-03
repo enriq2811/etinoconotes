@@ -1,49 +1,219 @@
 ---
 import BaseHead from '../components/BaseHead.astro';
-import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import Footer from '../components/Footer.astro';
+import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import { getCollection } from 'astro:content';
+
+const notas = (await getCollection('blog'))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.slice(0, 3);
+
+const stats = [
+	{ n: '[X] hrs/mes', d: 'eliminadas de trabajo manual en procesos de compensación' },
+	{ n: '[X] países', d: 'y ~[X] mil empleados en el alcance de los modelos que mantengo' },
+	{ n: '[X] equipos', d: 'capacitados en adopción de IA aplicada al negocio' },
+];
+
+const servicios = [
+	{
+		t: 'Analítica de compensación',
+		d: 'Modelos de equidad salarial, benchmarking y escenarios de presupuesto. La pregunta no es cuánto pagamos, es si podemos justificarlo.',
+	},
+	{
+		t: 'Automatización de procesos de datos',
+		d: 'Power Platform, Python y SQL para eliminar retrabajo y ciclos de corrección en operaciones de RH y datos.',
+	},
+	{
+		t: 'IA aplicada con criterio',
+		d: 'Adopción de copilots en equipos no técnicos, y el lado que casi nadie trabaja: dónde la IA no debe decidir. Doy clase de ética e implementación de IA en RH.',
+	},
+];
+
+const casos = [
+	{ t: '[Título del caso 1]', d: '[Una línea con el resultado medible.]', href: '/casos/caso-1/' },
+	{ t: '[Título del caso 2]', d: '[Una línea con el resultado medible.]', href: '/casos/caso-2/' },
+];
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="es">
 	<head>
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
 	</head>
-	<body>
+	<body class="antialiased">
 		<Header />
-		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This template
-				serves as a lightweight, minimally-styled starting point for anyone looking to build a personal
-				website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your
-				<code>astro.config.mjs</code> file. You can customize your setup with
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like Tailwind,
-				React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>Edit this page in <code>src/pages/index.astro</code></li>
-				<li>Edit the site header items in <code>src/components/Header.astro</code></li>
-				<li>Add your name to the footer in <code>src/components/Footer.astro</code></li>
-				<li>Check out the included blog posts in <code>src/content/blog/</code></li>
-				<li>Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code></li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to
-				<a href="https://docs.astro.build/">read the docs</a>
-				or <a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out
-				<a href="https://github.com/Charca/astro-blog-template">astro-blog-template</a>
-				by <a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
+
+		<main class="mx-auto w-full max-w-3xl px-6">
+			<!-- HERO -->
+			<section class="pt-20 pb-12">
+				<h1 class="text-4xl sm:text-5xl font-bold tracking-tight leading-[1.1]">
+					Convierto datos de gente en decisiones que dirección puede defender
+				</h1>
+
+				<p class="mt-6 text-lg leading-relaxed opacity-80 max-w-[60ch]">
+					People &amp; Compensation Analytics con IA aplicada. Analítica, automatización
+					e IA en decisiones de compensación y talento — con criterio ético, no solo con modelos.
+				</p>
+
+				<div class="mt-8 flex flex-wrap gap-3">
+					<a
+						href="#casos"
+						class="rounded-md px-5 py-2.5 text-sm font-medium bg-black text-white dark:bg-white dark:text-black no-underline"
+					>
+						Ver casos
+					</a>
+					<a
+						href="/Enrique-Tinoco-CV.pdf"
+						class="rounded-md px-5 py-2.5 text-sm font-medium border border-current/25 no-underline"
+					>
+						Descargar CV
+					</a>
+				</div>
+
+				<p class="mt-8 text-sm opacity-60">
+					Enrique Tinoco · Compensation Insights &amp; Analytics, Microsoft · Ciudad de México ·
+					<a href="https://www.linkedin.com/in/etinocomed">LinkedIn</a> ·
+					<a href="https://github.com/enriq2811">GitHub</a>
+				</p>
+			</section>
+
+			<!-- PRUEBA -->
+			<section class="grid gap-8 sm:grid-cols-3 border-y border-current/15 py-10 my-4">
+				{
+					stats.map((s) => (
+						<div>
+							<p class="text-3xl font-bold tracking-tight">{s.n}</p>
+							<p class="mt-1.5 text-sm opacity-70 leading-snug">{s.d}</p>
+						</div>
+					))
+				}
+			</section>
+
+			<!-- QUÉ HAGO -->
+			<section class="py-14">
+				<h2 class="text-2xl font-bold tracking-tight">Qué hago</h2>
+				<div class="mt-8 grid gap-8 sm:grid-cols-3">
+					{
+						servicios.map((s) => (
+							<div>
+								<h3 class="font-semibold">{s.t}</h3>
+								<p class="mt-2 text-sm opacity-75 leading-relaxed">{s.d}</p>
+							</div>
+						))
+					}
+				</div>
+			</section>
+
+			<!-- CASOS -->
+			<section id="casos" class="py-14 scroll-mt-20">
+				<h2 class="text-2xl font-bold tracking-tight">Casos</h2>
+				<p class="mt-2 opacity-75">
+					Proyectos reales, anonimizados. Contexto, qué construí, qué cambió y qué haría distinto.
+				</p>
+				<div class="mt-8 grid gap-6 sm:grid-cols-2">
+					{
+						casos.map((c) => (
+							<a
+								href={c.href}
+								class="block rounded-lg border border-current/15 p-5 no-underline hover:border-current/40 transition-colors"
+							>
+								<h3 class="font-semibold">{c.t}</h3>
+								<p class="mt-2 text-sm opacity-75 leading-relaxed">{c.d}</p>
+							</a>
+						))
+					}
+				</div>
+			</section>
+
+			<!-- NOTAS -->
+			<section class="py-14">
+				<h2 class="text-2xl font-bold tracking-tight">Notas</h2>
+				<p class="mt-2 opacity-75">
+					Lo que veo desde adentro sobre datos de gente, compensación e IA aplicada.
+				</p>
+				<ul class="mt-8 space-y-5 list-none p-0">
+					{
+						notas.map((n) => (
+							<li>
+								<a href={`/blog/${n.id}/`} class="font-medium no-underline">
+									{n.data.title}
+								</a>
+								<p class="mt-1 text-sm opacity-70 leading-relaxed">{n.data.description}</p>
+							</li>
+						))
+					}
+				</ul>
+				<p class="mt-8">
+					<a href="/blog/" class="text-sm">Todas las notas →</a>
+				</p>
+			</section>
+
+			<!-- QUIÉN SOY -->
+			<section class="py-14 border-t border-current/15">
+				<h2 class="text-2xl font-bold tracking-tight">Quién soy</h2>
+				<p class="mt-4 leading-relaxed opacity-85">
+					Trabajo en Compensation Insights &amp; Analytics en Microsoft. Antes: análisis de datos,
+					gestión de ciclo de vida de datos en Henkel y operaciones financieras en Banorte.
+					Curso una maestría en Big Data Engineering y doy clase de ética e implementación de IA
+					en RH. Español, inglés, alemán y francés.
+				</p>
+				<p class="mt-4 text-sm opacity-60 italic">
+					Las opiniones aquí son personales y no representan a mi empleador.
+				</p>
+				<p class="mt-6">
+					<a href="/sobre-mi/" class="text-sm">Perfil completo →</a>
+				</p>
+			</section>
+
+			<!-- CONTACTO -->
+			<section id="contacto" class="py-14 border-t border-current/15 scroll-mt-20">
+				<h2 class="text-2xl font-bold tracking-tight">Hablemos</h2>
+				<p class="mt-2 opacity-75">
+					Roles, colaboraciones o una conversación sobre datos de gente. Respondo en 48 horas.
+				</p>
+
+				<form
+					action="https://formspree.io/f/TU_ENDPOINT"
+					method="POST"
+					class="mt-8 grid gap-4 max-w-lg"
+				>
+					<label class="grid gap-1.5 text-sm">
+						<span class="font-medium">Nombre</span>
+						<input
+							type="text"
+							name="nombre"
+							required
+							class="rounded-md border border-current/25 bg-transparent px-3 py-2"
+						/>
+					</label>
+					<label class="grid gap-1.5 text-sm">
+						<span class="font-medium">Email</span>
+						<input
+							type="email"
+							name="email"
+							required
+							class="rounded-md border border-current/25 bg-transparent px-3 py-2"
+						/>
+					</label>
+					<label class="grid gap-1.5 text-sm">
+						<span class="font-medium">Mensaje</span>
+						<textarea
+							name="mensaje"
+							rows="5"
+							required
+							class="rounded-md border border-current/25 bg-transparent px-3 py-2"></textarea>
+					</label>
+					<button
+						type="submit"
+						class="justify-self-start rounded-md px-5 py-2.5 text-sm font-medium bg-black text-white dark:bg-white dark:text-black"
+					>
+						Enviar
+					</button>
+				</form>
+			</section>
 		</main>
+
 		<Footer />
 	</body>
 </html>
